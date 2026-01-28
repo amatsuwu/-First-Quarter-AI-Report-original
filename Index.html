@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIC AI季報 Vol.1</title>
+    <style>
+        /* =========================================
+    1. 全域變數與核心元件 (Core System)
+    ========================================= */
+
+        :root {
+            --bg-color: #FFF5E6;
+            --primary-color: #C00000;
+            --text-color: #333333;
+            --text-light: #666666;
+            --accent-bg: #F2DCD9;
+            --white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --spacing-unit: 1rem;
+            --border-radius-pill: 50px;
+            --border-radius-card: 8px;
+            --font-main: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-primary {
+            color: var(--primary-color);
+        }
+
+        .text-muted {
+            color: var(--text-light);
+        }
+
+        .text-italic {
+            font-style: italic;
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        .site-header {
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--border-color);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        .container {
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .content-section {
+            padding: 3rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        .brand-wrapper {
+            padding-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle {
+            color: #E57373;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 3.0rem;
+            border-bottom: 1px dashed var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 2rem 0;
+        }
+
+        .dashed-box {
+            border: 2px dashed var(--primary-color);
+            border-radius: var(--border-radius-card);
+            padding: 2rem;
+            background-color: var(--bg-color);
+            margin: 1.5rem 0;
+            position: relative;
+            margin-top: 2.5rem !important;
+            overflow: visible;
+        }
+
+        .solid-box {
+            background-color: var(--accent-bg);
+            border-left: 8px solid var(--primary-color);
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .pill-box {
+            border: 2px solid #8B5E3C;
+            border-radius: var(--border-radius-pill);
+            padding: 1rem 2rem;
+            margin: 1rem auto;
+            background: #fff;
+            max-width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .badge-overlap {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.5rem 3rem;
+            border-radius: var(--border-radius-pill);
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            position: absolute;
+            top: -1.6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-list {
+            max-width: 100%;
+            padding: 0 1rem;
+        }
+
+        .slice-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            vertical-align: middle;
+        }
+
+        .slice-link {
+            display: block;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .hover-highlight:hover {
+            filter: brightness(1.05);
+            transition: filter 0.2s ease;
+        }
+
+        .section-title+.text-muted {
+            margin-top: 0;
+            font-size: 1rem;
+            color: #C0000080;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .full-width-container {
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .full-width-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .nav-link {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .btn-cta {
+                font-size: 1.2rem;
+                padding: 0.8rem 2rem;
+            }
+
+            .badge-overlap {
+                font-size: 1.2rem;
+                padding: 0.4rem 2rem;
+                top: -1.3rem;
+            }
+
+            .feature-list {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header id="site-nav" class="site-header d-none">
+        <nav class="nav-container">
+            <a href="#intro-section" class="nav-link js-scroll-link">引言</a>
+            <a href="#ch1" class="nav-link js-scroll-link">工程應用</a>
+            <a href="#ch2" class="nav-link js-scroll-link">實用工具</a>
+            <a href="#ch3" class="nav-link js-scroll-link">資安須知</a>
+            <a href="#ch4" class="nav-link js-scroll-link">未來趨勢</a>
+        </nav>
+    </header>
+
+    <!-- Intro Section -->
+    <div class="container content-section" id="intro-section">
+        <div class="container">
+            <div class="brand-wrapper text-center">
+                <img src="https://lh3.googleusercontent.com/d/10bVeYa-3V1L7NegRTyEvN1oamOB1qMN5" alt="MEC Logo"
+                    class="mb-1" style="max-width: 150px; height: auto;">
+                <div class="text-primary">
+                    M5 系統工程事業處 <span style="color: #ccc; margin: 0 5px;">|</span> <span
+                        class="text-primary">智慧應用部</span>
+                </div>
+                <h1 class="main-title mt-2">AI季報 Vol.1</h1>
+            </div>
+
+            <div class="mb-2">
+                <div class="pill-box">💭 「又來了，又是 AI？」</div>
+                <div class="pill-box">💭 「工地都忙不完了，誰有空看這個？」</div>
+                <div class="pill-box">💭 「所以那個 AI 到底能不能幫我畫圖/算量/寫報告？」</div>
+            </div>
+
+            <div class="dashed-box text-center mt-3">
+                <div class="badge-overlap">#引言</div>
+                <div class="text-left mt-2">
+                    <p>這正是我們發行這份季報的原因。過去一段時間，智慧應用部嘗試了多次 AI 技術驗證（PoC），我們發現一個殘酷的事實：市面上講得天花亂墜的
+                        AI，很多時候還不如我們資深工程師的一根手指頭。許多產品不僅昂貴，而且根本不懂工程邏輯。</p>
+                </div>
+            </div>
+
+            <div class="solid-box">
+                <h3 class="text-primary font-bold mb-1">🚧 現在的 AI 就像一個剛進工地的實習生</h3>
+                <p>有的聽不懂人話，有的會胡言亂語；但有的AI已經學會幫忙拿尺量距離（AutoCAD 智慧圖塊），甚至能幫忙寫 Email 和整理會議記錄。</p>
+            </div>
+
+            <div class="text-left mt-2 mb-2">
+                <p>我們深知大家的痛點。這份季報不是教科書，而是<strong>「試毒報告」</strong>與<strong>「工具箱」</strong>。我們替各位過濾掉華而不實的噱頭，只留乾貨。</p>
+            </div>
+
+            <hr class="divider">
+
+            <div class="feature-section text-center">
+                <h3 class="text-primary font-bold mb-1">🎁 本期技能點獲取</h3>
+                <div class="feature-list text-left d-inline-block">
+                    <p class="mb-1">◆ 工具篇：AutoCAD 2025 內建 AI 了？AI工具也能處理惱人報告？</p>
+                    <p class="mb-1">◆ 避雷篇：看看三星跟澳洲德勤在使用 AI 時踩過哪些雷，小心別讓故事輪到我們身上。</p>
+                    <p class="mb-1">◆ 趨勢篇：為什麼還沒採購？因為「能自己做事」的 Agent(代理人) 還在路上。</p>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="text-center mt-2 pb-3">
+                <p class="text-muted text-italic mb-1" style="font-size: 0.8rem;">☕ 請花 5
+                    分鐘翻閱，不用動腦鑽研技術。只要知道有哪些工具能用、有哪些坑別踩。</p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button id="btn-open-report" class="btn-cta">開啟第一期季報 📖</button>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <div id="main-content" class="container d-none">
+
+        <hr class="divider">
+
+        <!-- Chapter 1: AI在工程上的應用介紹 -->
+        <section id="ch1" class="content-section">
+            <div class="text-center">
+                <h2 class="section-title">AI在工程上的應用介紹</h2>
+                <p class="text-muted">你工地的好幫手</p>
+            </div>
+
+            <div class="full-width-container">
+                <img src="https://lh3.googleusercontent.com/d/1ggaz_XejaB9xCvWQ9Jng5MEHy6si0MXW" alt="Intro">
+                <a href="https://youtu.be/GIXnwkBffy8?si=O5VGXL2j-wP_Ekbv" target="_blank" style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1QL50G7JXt6M3WRcwwSni4XBvH7w4iCG3"
+                        alt="Watch AutoCAD Video" style="cursor: pointer;" title="點擊觀看影片">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/1vadEqmSQZ460F5dzPgpp1ng8IcHWxvEI" alt="Doxel AI">
+                <img src="https://lh3.googleusercontent.com/d/1ZpJ6laPEKj6VAizVGXtj2a9VSK9qk4KU" alt="M5 Internal">
+                <img src="https://lh3.googleusercontent.com/d/1QoRjsTYIQlFRdR44L--I2z2VpKfeDImN"
+                    alt="New Section Image 1">
+                <a href="https://www.youtube.com/live/k8op7K3Etlc?t=1198s" target="_blank" style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1EoPqSvC9255-TNpzD_Iq9_Mo7BP0VAcZ"
+                        alt="Watch Live Video" style="cursor: pointer;" title="點擊觀看影片">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/13zfaMjVmUuZ0x4KYYSXo_Z-TQ2Jp-sM1"
+                    alt="New Section Image 3">
+                <img src="https://lh3.googleusercontent.com/d/1gFph0IhdM0e0EYPMh-Jy_Bf9671xEGjS" alt="BIMGO Intro">
+                <a href="https://www.youtube.com/watch?v=1bUrLt-kB-4" target="_blank" style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1O1amMrvYaUxpkY3HOd5-CRZ8tolxCXxe"
+                        alt="Watch BIMGO Video" style="cursor: pointer;" title="點擊觀看 BIMGO 影片">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/1_gcfsH0KaCzXgwnSiBqItI5R5_quzG3E" alt="M5 Intro">
+                <img src="https://lh3.googleusercontent.com/d/1oVgZIGByV9_1E9ivP15RpjsUAaf_VEpB" alt="M5 Details">
+                <a href="https://youtu.be/OhbmY6ueDMU" target="_blank" style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1nTg4KDRS-LiTgMmK9QcYPaq-F5d6hkEn"
+                        alt="Watch M5 Demo Video" style="cursor: pointer;" title="點擊觀看 M5 自研工具影片">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/1cI9jzw85JON2s6LDjClGH2gtA5hdp8Kl" alt="M5 Ratings">
+            </div>
+        </section>
+
+        <!-- Chapter 2: AI在工作中的實用小工具介紹 -->
+        <section id="ch2" class="content-section">
+            <div class="text-center">
+                <h2 class="section-title">AI在工作中的實用小工具介紹</h2>
+                <p class="text-muted mb-2">給秘書與工地夥伴的最強外掛：<br>資料有憑有據、自動釐清需求、幫你整理成完美報告。</p>
+            </div>
+
+            <div class="container">
+                <div class="content-section text-center">
+                    <a href="https://chatgpt.com/" class="btn-cta btn-dark-glow mb-3">體驗未來的搜尋方式 ✨</a>
+                    <div class="full-width-container">
+                        <img src="https://i.ibb.co/hJ6rTZQq/ch2.png" alt="ch2" border="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3: AI工具的使用限制與資安注意事項 -->
+        <section id="ch3" class="content-section">
+            <div class="text-center">
+                <h2 class="section-title">AI工具的使用限制與資安注意事項</h2>
+                <p class="text-muted mb-2">好用的工具通常也最鋒利。學會分辨『什麼資料能餵，什麼資訊不能信』<br>保護公司的機密也保護你的專業</p>
+            </div>
+
+            <div class="full-width-container">
+                <img src="https://lh3.googleusercontent.com/d/1c8Lme2lPTX6yTjqFuIbDmtPTeWlNbura" alt="Introde">
+                <a href="https://www.bnext.com.tw/article/84780/australia-deloitte-ai" target="_blank"
+                    style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1KWXclEUGr_gVrXTrlLWuws6ja47O4Cwy"
+                        alt="Deloitte AI Report" style="cursor: pointer;" title="點擊觀看德勤用AI產報告被爆幻覺一堆的報導">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/1qvWOEf4lfqIWCQeuBMZ_JW4RVz9IulCN" alt="Introsu">
+                <a href="https://www.businesstoday.com.tw/article/category/183015/post/202304020018/" target="_blank"
+                    style="display: block;">
+                    <img src="https://lh3.googleusercontent.com/d/1KWXclEUGr_gVrXTrlLWuws6ja47O4Cwy"
+                        alt="Samsung AI Report" style="cursor: pointer;" title="點擊觀看三星半導體導入 AI 的慘痛報導">
+                </a>
+                <img src="https://lh3.googleusercontent.com/d/15jw2oL7TO5WPpyo09QZS39Qz1ekEUSpY" alt="Intro">
+            </div>
+        </section>
+
+        <!-- Chapter 4: 未來趨勢 -->
+        <section id="ch4" class="content-section">
+            <div class="text-center">
+                <h2 class="section-title">未來趨勢</h2>
+            </div>
+
+            <div class="container">
+                <div class="text-center mb-2">
+                    <div class="full-width-container">
+                        <img src="https://i.ibb.co/1YyQzH7p/ch4-2x-1226.png" alt="ch4 2x" border="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center mt-3">
+            <p class="copyright">© 2025 MIC M5 智慧應用部</p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var btnOpen = document.getElementById('btn-open-report');
+            var nav = document.getElementById('site-nav');
+            var mainContent = document.getElementById('main-content');
+            var firstChapter = document.getElementById('ch1');
+            var navLinks = document.querySelectorAll('.js-scroll-link');
+
+            var sections = [];
+            navLinks.forEach(function (link) {
+                var targetId = link.getAttribute('href');
+                var section = document.querySelector(targetId);
+                if (section) { sections.push(section); }
+            });
+
+            function highlightNav() {
+                var scrollPosition = window.scrollY + 120;
+                var currentSectionId = "";
+
+                sections.forEach(function (section) {
+                    var sectionTop = section.offsetTop;
+                    var sectionHeight = section.offsetHeight;
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(function (link) {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === "#" + currentSectionId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            if (btnOpen) {
+                btnOpen.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    nav.classList.remove('d-none');
+                    mainContent.classList.remove('d-none');
+                    this.style.display = 'none';
+                    firstChapter.scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(highlightNav, 100);
+                });
+            }
+
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var targetId = this.getAttribute('href');
+                    var targetSection = document.querySelector(targetId);
+                    if (targetSection) { targetSection.scrollIntoView({ behavior: 'smooth' }); }
+                });
+            });
+
+            window.addEventListener('scroll', highlightNav);
+        });
+    </script>
+</body>
+
+</html>
